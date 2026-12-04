@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta
+      name="description"
+      content="오현주의 하루와 일을 적어 두는 개인 데스크. 주식회사 판다, 판다인터내셔널."
+    />
+    <title>현주의 데스크</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232f5d45'/%3E%3Cpath d='M16.2 6.5c.4 3.2.2 5.6-1.2 8.2 2.6-.2 4.8.4 6.6 2.1-2.4 3.6-6.2 5.7-10.4 5.2 1.2-3.6 2.2-6.6 5-15.5z' fill='%23f6f1e8'/%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <a class="skip" href="#content">내용으로</a>
+    <div class="page">
+      <p id="boot-error" class="warn" hidden>
+        화면을 열지 못했습니다. 새로고침해 보세요. config.js 를 저장하면서 따옴표나 쉼표가 빠졌을 수 있습니다.
+      </p>
+      <p id="save-warning" class="warn" hidden></p>
+
+      <header class="masthead">
+        <div class="identity">
+          <p id="greet" class="eyebrow">안녕하세요</p>
+          <h1 id="owner-name">현주</h1>
+          <p id="owner-line" class="company"></p>
+          <ul id="focus-list" class="focus"></ul>
+        </div>
+        <div class="clock-plate">
+          <p class="clock" aria-live="off">
+            <span id="clock-hm">--:--</span><span id="clock-sec" class="clock-sec">00</span>
+          </p>
+          <p id="date-line" class="date-line"></p>
+          <p class="tz">서울 시간</p>
+        </div>
+      </header>
+
+      <main id="content">
+        <section class="section" aria-labelledby="kicker-day">
+          <h2 id="kicker-day" class="kicker">하루</h2>
+          <div class="split">
+            <article class="card">
+              <div class="card-head">
+                <h3>오늘의 루틴</h3>
+                <p id="routine-count" class="card-note"></p>
+              </div>
+              <div
+                id="routine-progress"
+                class="progress"
+                role="progressbar"
+                aria-valuemin="0"
+                aria-valuemax="0"
+                aria-valuenow="0"
+                aria-label="오늘 루틴 진행"
+              >
+                <span id="routine-bar"></span>
+              </div>
+              <p id="routine-note" class="fine"></p>
+              <div id="routine-list"></div>
+              <details class="editor">
+                <summary>루틴 수정</summary>
+                <p class="fine">
+                  시간을 비우면 순서만 보여 줍니다. 여기서 고친 내용은 이 브라우저에 저장되고, config.js 의 목록보다 우선합니다.
+                </p>
+                <div id="routine-editor"></div>
+                <form id="routine-add" class="edit-add">
+                  <input id="routine-new-time" placeholder="06:00" maxlength="5" aria-label="새 항목 시간" />
+                  <input id="routine-new-label" placeholder="새 항목" maxlength="80" aria-label="새 항목 이름" required />
+                  <select id="routine-new-part" aria-label="아침 또는 저녁">
+                    <option value="morning">아침</option>
+                    <option value="evening">저녁</option>
+                  </select>
+                  <button class="primary" type="submit">항목 추가</button>
+                </form>
+                <p id="routine-msg" class="form-msg" role="status"></p>
+                <button type="button" id="routine-reset" class="ghost">설정 파일의 루틴으로 되돌리기</button>
+              </details>
+            </article>
+
+            <div class="stack">
+              <article class="card">
+                <div class="card-head">
+                  <h3>날씨</h3>
+                  <p id="weather-place" class="card-note"></p>
+                </div>
+                <p id="weather-city-note" class="fine"></p>
+                <div id="weather-body" class="weather-body" aria-live="polite"></div>
+                <form id="city-form" class="row-form">
+                  <label class="sr-only" for="city-input">도시 이름</label>
+                  <input id="city-input" placeholder="다른 도시, 예: 부산" maxlength="30" />
+                  <button class="primary" type="submit">찾기</button>
+                </form>
+                <div id="city-results" class="choice-row"></div>
+                <button type="button" id="city-reset" class="ghost" hidden>기본 도시로</button>
+                <p class="fine">
+                  날씨 자료:
+                  <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">Open-Meteo</a>
+                </p>
+              </article>
+
+              <article class="card">
+                <div class="card-head">
+                  <h3 id="channel-title">건강 맑음</h3>
+                </div>
+                <p id="channel-handle" class="muted"></p>
+                <p class="channel-open">
+                  <a id="channel-link" href="https://www.youtube.com/@HyunjooOH-healthsunny" target="_blank" rel="noopener noreferrer">채널 열기</a>
+                </p>
+                <p class="group-label">숏츠를 보통 올리는 시간</p>
+                <div id="schedule-list"></div>
+                <p class="fine">조회수나 수익은 표시하지 않습니다. 체크는 올린 표시일 뿐, 이 브라우저에만 남습니다.</p>
+                <div id="among-slot"></div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="kicker-write">
+          <h2 id="kicker-write" class="kicker">오늘 적기</h2>
+          <div class="split-even">
+            <article class="card">
+              <div class="card-head">
+                <h3>할 일</h3>
+                <p id="todo-count" class="card-note"></p>
+              </div>
+              <form id="todo-form" class="row-form">
+                <label class="sr-only" for="todo-input">할 일</label>
+                <input id="todo-input" maxlength="200" placeholder="할 일을 적고 추가" required />
+                <button class="primary" type="submit">추가</button>
+              </form>
+              <ul id="todo-list" class="plain-list"></ul>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>메모</h3>
+                <p id="memo-status" class="card-note"></p>
+              </div>
+              <label class="sr-only" for="memo">메모</label>
+              <textarea id="memo" rows="9" maxlength="8000" placeholder="오늘 메모. 이 칸은 비워 두었습니다."></textarea>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="kicker-plan">
+          <h2 id="kicker-plan" class="kicker">일정과 소식</h2>
+          <div class="split-even">
+            <article class="card">
+              <div class="card-head">
+                <h3>달력</h3>
+                <p class="card-note">서울 기준</p>
+              </div>
+              <div class="cal-nav">
+                <button type="button" id="cal-prev" class="ghost">이전달</button>
+                <p id="cal-title" class="cal-title"></p>
+                <button type="button" id="cal-next" class="ghost">다음달</button>
+              </div>
+              <p class="cal-today-row">
+                <button type="button" id="cal-today" class="ghost">오늘로</button>
+              </p>
+              <div id="cal-grid" class="cal-grid"></div>
+              <p id="cal-day-label" class="group-label"></p>
+              <ul id="cal-events" class="plain-list"></ul>
+              <form id="cal-form" class="row-form">
+                <label class="sr-only" for="cal-time">시간</label>
+                <input id="cal-time" placeholder="시간, 비워도 됨" maxlength="8" />
+                <label class="sr-only" for="cal-text">일정</label>
+                <input id="cal-text" placeholder="일정" maxlength="120" required />
+                <button class="primary" type="submit">일정 추가</button>
+              </form>
+              <p id="cal-msg" class="form-msg" role="status"></p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>헤드라인</h3>
+                <button type="button" id="news-refresh" class="ghost">다시 불러오기</button>
+              </div>
+              <p id="news-status" class="fine" role="status"></p>
+              <ul id="news-list" class="link-list"></ul>
+              <p id="news-credit" class="fine"></p>
+              <p class="group-label">직접 적어 두기</p>
+              <form id="news-form" class="stack-form">
+                <input id="news-title" placeholder="제목" maxlength="200" required />
+                <input id="news-url" type="text" inputmode="url" placeholder="https://" maxlength="500" required />
+                <button class="primary" type="submit">추가</button>
+              </form>
+              <p id="news-msg" class="form-msg" role="status"></p>
+              <ul id="news-saved" class="link-list"></ul>
+            </article>
+          </div>
+        </section>
+
+        <section class="section" aria-labelledby="kicker-work">
+          <h2 id="kicker-work" class="kicker">사업 메모</h2>
+          <div class="split-even">
+            <article class="card">
+              <div class="card-head">
+                <h3>회의 메모</h3>
+              </div>
+              <p class="fine">예시 회의록은 넣지 않았습니다.</p>
+              <form id="meeting-form" class="stack-form">
+                <input id="meeting-title" placeholder="제목" maxlength="120" required />
+                <input id="meeting-date" type="date" required />
+                <textarea id="meeting-body" rows="4" maxlength="4000" placeholder="메모. 비워도 됩니다."></textarea>
+                <button class="primary" type="submit">메모 추가</button>
+              </form>
+              <p id="meeting-msg" class="form-msg" role="status"></p>
+              <ul id="meeting-list" class="plain-list"></ul>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>프로젝트</h3>
+              </div>
+              <p class="fine">예시 프로젝트는 넣지 않았습니다.</p>
+              <form id="project-form" class="stack-form">
+                <input id="project-name" placeholder="이름" maxlength="80" required />
+                <select id="project-status" aria-label="상태">
+                  <option value="준비">준비</option>
+                  <option value="진행" selected>진행</option>
+                  <option value="잠시 멈춤">잠시 멈춤</option>
+                  <option value="마침">마침</option>
+                </select>
+                <input id="project-note" placeholder="한 줄 메모, 비워도 됨" maxlength="300" />
+                <button class="primary" type="submit">프로젝트 추가</button>
+              </form>
+              <ul id="project-list" class="plain-list"></ul>
+            </article>
+          </div>
+
+          <div class="split-even section-gap">
+            <article class="card">
+              <div class="card-head">
+                <h3>실적 메모</h3>
+              </div>
+              <p id="kpi-note" class="fine"></p>
+              <div class="kpi-grid">
+                <label class="field field-wide">기준 기간
+                  <input data-kpi="period" placeholder="직접 입력" maxlength="40" autocomplete="off" />
+                </label>
+                <label class="field">매출 메모
+                  <input data-kpi="sales" placeholder="직접 입력" maxlength="40" autocomplete="off" />
+                </label>
+                <label class="field">상담
+                  <input data-kpi="consults" placeholder="직접 입력" maxlength="40" autocomplete="off" />
+                </label>
+                <label class="field">견적
+                  <input data-kpi="quotes" placeholder="직접 입력" maxlength="40" autocomplete="off" />
+                </label>
+                <label class="field">납품
+                  <input data-kpi="deliveries" placeholder="직접 입력" maxlength="40" autocomplete="off" />
+                </label>
+              </div>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>링크</h3>
+              </div>
+              <ul id="link-list" class="link-list"></ul>
+              <form id="link-form" class="stack-form">
+                <input id="link-title" placeholder="이름" maxlength="80" required />
+                <input id="link-url" type="text" inputmode="url" placeholder="https://" maxlength="500" required />
+                <button class="primary" type="submit">링크 추가</button>
+              </form>
+              <p id="link-msg" class="form-msg" role="status"></p>
+              <button type="button" id="link-restore" class="ghost" hidden>숨긴 기본 링크 다시 보이기</button>
+            </article>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>할 일, 메모, 체크, 일정은 이 브라우저 안에만 있습니다. 다른 기기나 깃허브로는 올라가지 않습니다.</p>
+        <p>이름, 기본 도시, 기본 루틴, 링크는 <code>config.js</code>에서 바꿉니다. 여는 방법과 깃허브 페이지에 올리는 방법은 <code>README.md</code>에 있습니다.</p>
+        <button type="button" id="reset-all" class="quiet-danger">브라우저에 저장된 기록 지우기</button>
+      </footer>
+    </div>
+    <noscript>
+      <p class="warn static-warn">이 데스크는 자바스크립트가 필요합니다. 브라우저 설정에서 자바스크립트를 켜 주세요.</p>
+    </noscript>
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
